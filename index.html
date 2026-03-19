@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Alianzas — Simoné Arte y Naturaleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vo: #1c3a10;
+  --v:  #2d5a1b;
+  --vc: #b8d46a;
+  --cr: #f5f0e8;
+  --cr2:#ede8dc;
+  --bl: #ffffff;
+  --tx: #1a1a1a;
+  --gt: #6b7280;
+  --borde: rgba(28,58,16,0.12);
+  --sombra: 0 2px 12px rgba(28,58,16,0.08);
+  /* Dimension colors */
+  --d1:#2d5a1b;
+  --d2:#5a8a1b;
+  --d3:#c07a20;
+  --d4:#7c5cb8;
+  --d5:#b05030;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--cr);
+  color:var(--tx);
+  font-size:14px;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ════════════════════════════
+   WELCOME
+════════════════════════════ */
+#s-welcome{background:var(--cr);}
+.welcome-nav{
+  background:var(--vo);
+  padding:14px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:16px;color:rgba(255,255,255,0.9);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--vc);}
+.nav-tag{font-size:11px;color:rgba(255,255,255,0.5);font-style:italic;}
+
+.welcome-hero{
+  background:linear-gradient(160deg,var(--vo) 0%,var(--v) 55%,#3a6b20 100%);
+  padding:60px 40px 52px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.welcome-hero::before{
+  content:'';position:absolute;
+  width:350px;height:350px;border-radius:50%;
+  top:-80px;right:-80px;
+  background:rgba(184,212,106,0.1);
+}
+.welcome-hero::after{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  bottom:-50px;left:10%;
+  background:rgba(184,212,106,0.07);
+}
+.hero-label{
+  display:inline-block;
+  padding:5px 16px;border-radius:20px;
+  font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  background:rgba(184,212,106,0.15);border:1px solid rgba(184,212,106,0.35);
+  color:var(--vc);margin-bottom:20px;position:relative;z-index:1;
+}
+.welcome-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,5vw,48px);font-weight:700;
+  color:white;line-height:1.15;margin-bottom:12px;
+  position:relative;z-index:1;
+}
+.welcome-hero p{
+  font-size:15px;color:rgba(255,255,255,0.7);
+  line-height:1.7;max-width:560px;margin:0 auto 36px;
+  position:relative;z-index:1;
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;max-width:560px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.hero-stat{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;padding:14px 10px;text-align:center;
+}
+.hero-stat .sv{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;
+  color:var(--vc);margin-bottom:3px;
+}
+.hero-stat .sl{font-size:10px;color:rgba(255,255,255,0.55);}
+
+.welcome-form-wrap{
+  max-width:600px;margin:0 auto;padding:40px 20px 60px;
+}
+.welcome-form{
+  background:white;border:1px solid var(--borde);
+  border-radius:20px;padding:32px;box-shadow:var(--sombra);
+}
+.welcome-form h3{
+  font-family:'Playfair Display',serif;font-size:20px;
+  color:var(--vo);margin-bottom:6px;
+}
+.welcome-form > p{font-size:13px;color:var(--gt);margin-bottom:24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-field{display:flex;flex-direction:column;gap:5px;}
+.form-field label{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--gt);
+}
+.form-field input,.form-field select{
+  padding:10px 14px;
+  background:var(--cr);border:1px solid var(--borde);border-radius:8px;
+  color:var(--tx);font-size:13px;font-family:'Inter',sans-serif;
+  transition:border 0.2s;
+}
+.form-field input:focus,.form-field select:focus{
+  outline:none;border-color:var(--vc);background:white;
+}
+.form-field input::placeholder{color:#aaa;}
+.btn-start{
+  width:100%;margin-top:8px;
+  padding:14px;background:var(--vo);color:white;
+  border:none;border-radius:10px;
+  font-size:14px;font-weight:700;font-family:'Inter',sans-serif;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-start:hover{background:var(--v);transform:translateY(-1px);box-shadow:0 6px 20px rgba(28,58,16,0.25);}
+.form-note{
+  text-align:center;margin-top:14px;font-size:11px;color:var(--gt);
+}
+
+/* ════════════════════════════
+   QUESTION SCREEN
+════════════════════════════ */
+#s-questions{background:var(--cr);}
+.q-header{
+  background:white;border-bottom:1px solid var(--borde);
+  padding:12px 28px;
+  display:flex;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 8px rgba(28,58,16,0.06);
+}
+.q-header-left{flex:1;}
+.q-prog-lbl{font-size:11px;color:var(--gt);margin-bottom:4px;}
+.q-prog-track{height:5px;background:var(--cr2);border-radius:10px;overflow:hidden;}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--vo),var(--vc));border-radius:10px;transition:width 0.4s ease;}
+.q-counter{font-size:16px;font-weight:700;color:var(--vo);white-space:nowrap;}
+.q-dim-badge{
+  padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;
+  border:1px solid;white-space:nowrap;
+}
+.q-body{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:32px 20px;
+}
+.q-card{
+  max-width:680px;width:100%;
+  background:white;border:1px solid var(--borde);
+  border-radius:20px;overflow:hidden;box-shadow:var(--sombra);
+}
+.q-card-top{padding:30px 30px 18px;}
+.q-num{
+  font-size:11px;font-weight:600;color:var(--gt);
+  text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;
+}
+.q-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(17px,2.8vw,22px);font-weight:600;
+  line-height:1.35;color:var(--vo);margin-bottom:8px;
+}
+.q-hint{font-size:12px;color:var(--gt);line-height:1.5;}
+
+.q-options{padding:8px 30px 30px;display:flex;flex-direction:column;gap:10px;}
+.q-opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 16px;border-radius:10px;
+  border:1px solid var(--borde);background:var(--cr);
+  cursor:pointer;transition:all 0.18s;
+}
+.q-opt:hover{border-color:var(--vc);background:#f0f7e0;}
+.q-opt.selected{
+  border-color:var(--opt-color, var(--vo));
+  background:rgba(184,212,106,0.12);
+}
+.opt-letter{
+  width:26px;height:26px;border-radius:50%;
+  background:white;border:1.5px solid var(--borde);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--gt);
+  flex-shrink:0;transition:all 0.2s;margin-top:1px;
+}
+.q-opt.selected .opt-letter{
+  background:var(--opt-color,var(--vo));
+  border-color:var(--opt-color,var(--vo));
+  color:white;
+}
+.opt-text{font-size:13px;line-height:1.5;color:var(--tx);}
+
+.q-textarea{padding:0 30px 30px;}
+.q-textarea textarea{
+  width:100%;min-height:120px;padding:13px 15px;
+  background:var(--cr);border:1px solid var(--borde);border-radius:10px;
+  color:var(--tx);font-size:13px;font-family:'Inter',sans-serif;
+  resize:vertical;line-height:1.6;transition:border 0.2s;
+}
+.q-textarea textarea:focus{outline:none;border-color:var(--vc);background:white;}
+.q-textarea textarea::placeholder{color:#aaa;}
+.text-note{font-size:11px;color:var(--gt);margin-top:6px;font-style:italic;}
+
+.q-nav{
+  padding:14px 30px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-top:1px solid var(--borde);
+}
+.btn-nav{
+  padding:10px 22px;border-radius:8px;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;border:none;
+}
+.btn-back{
+  background:var(--cr);border:1px solid var(--borde);color:var(--gt);
+}
+.btn-back:hover{border-color:var(--vo);color:var(--vo);}
+.btn-next{background:var(--vo);color:white;}
+.btn-next:hover{background:var(--v);}
+.btn-next:disabled{opacity:0.3;cursor:not-allowed;}
+.btn-finish{
+  background:linear-gradient(135deg,var(--vo),var(--v));
+  color:white;font-size:14px;padding:12px 28px;
+}
+
+/* ════════════════════════════
+   RESULTS
+════════════════════════════ */
+#s-results{background:var(--cr);}
+.r-hero{
+  background:linear-gradient(135deg,var(--vo) 0%,var(--v) 100%);
+  padding:40px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.r-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(184,212,106,0.1);
+}
+.r-hero-text{flex:1;min-width:260px;position:relative;z-index:1;}
+.r-hero-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--vc);margin-bottom:10px;
+}
+.r-hero h2{
+  font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);
+  color:white;font-weight:700;line-height:1.2;margin-bottom:8px;
+}
+.r-hero-sub{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;}
+.r-hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.r-chip{
+  padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.85);
+}
+.r-ring-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  flex-shrink:0;position:relative;z-index:1;
+}
+.r-ring-svg{position:relative;width:150px;height:150px;}
+.r-ring-svg svg{width:150px;height:150px;transform:rotate(-90deg);}
+.r-ring-num{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.r-ring-score{
+  font-family:'Playfair Display',serif;font-size:34px;font-weight:700;
+  color:var(--vc);line-height:1;
+}
+.r-ring-max{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.r-level-badge{
+  padding:6px 18px;border-radius:20px;font-size:12px;font-weight:700;
+  background:rgba(184,212,106,0.2);border:1px solid rgba(184,212,106,0.4);
+  color:var(--vc);
+}
+
+.r-body{max-width:960px;margin:0 auto;padding:36px 24px 80px;}
+
+/* Dim cards */
+.r-dims{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px;}
+.dim-card{
+  background:white;border:1px solid var(--borde);
+  border-radius:14px;padding:18px 20px;overflow:hidden;position:relative;
+  box-shadow:var(--sombra);
+}
+.dim-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--dc,var(--vo));
+}
+.dim-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.dim-name{font-size:13px;font-weight:600;color:var(--vo);margin-bottom:2px;}
+.dim-sub{font-size:11px;color:var(--gt);}
+.dim-score-txt{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.dim-bar-track{height:5px;background:var(--cr2);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.dim-bar-fill{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.dim-level{font-size:10px;font-weight:600;padding:2px 10px;border-radius:10px;display:inline-block;}
+
+/* Radar */
+.r-radar-wrap{
+  background:white;border:1px solid var(--borde);
+  border-radius:16px;padding:24px;margin-bottom:28px;
+  display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+  box-shadow:var(--sombra);
+}
+.r-radar-wrap h3{
+  font-family:'Playfair Display',serif;font-size:17px;
+  margin-bottom:16px;color:var(--vo);
+}
+.radar-legend{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px;}
+.legend-item{display:flex;align-items:center;gap:8px;}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.legend-text{font-size:12px;color:var(--gt);flex:1;}
+.legend-val{font-size:12px;font-weight:700;}
+
+/* Recomendaciones */
+.r-section-title{
+  font-family:'Playfair Display',serif;font-size:18px;
+  color:var(--vo);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.rec-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.rec-item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:white;border:1px solid var(--borde);
+  border-radius:12px;padding:16px 18px;box-shadow:var(--sombra);
+}
+.rec-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.rec-body strong{display:block;font-size:13px;font-weight:600;color:var(--vo);margin-bottom:3px;}
+.rec-body p{font-size:12px;color:var(--gt);line-height:1.5;}
+
+/* Próximos pasos */
+.r-steps{
+  background:linear-gradient(135deg,rgba(28,58,16,0.05),rgba(184,212,106,0.12));
+  border:1px solid rgba(28,58,16,0.12);border-radius:16px;
+  padding:24px 28px;margin-bottom:24px;
+}
+.r-steps h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--vo);margin-bottom:14px;}
+.steps-list{display:flex;flex-direction:column;gap:10px;}
+.step-item{display:flex;gap:12px;align-items:flex-start;}
+.step-num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--vo);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+.step-text{font-size:13px;line-height:1.5;color:var(--tx);}
+
+/* Open answers */
+.r-open{
+  background:white;border:1px solid var(--borde);
+  border-radius:14px;padding:20px 24px;margin-bottom:24px;
+  box-shadow:var(--sombra);
+}
+.r-open h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--vo);margin-bottom:14px;}
+.open-answer{margin-bottom:16px;}
+.open-answer:last-child{margin-bottom:0;}
+.open-label{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--gt);margin-bottom:5px;
+}
+.open-text{
+  font-size:13px;line-height:1.6;color:var(--tx);
+  background:var(--cr);border-radius:8px;padding:12px 14px;
+  border-left:3px solid var(--vc);font-style:italic;
+}
+
+/* Action bar */
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-action{
+  padding:9px 18px;border-radius:8px;font-size:12px;font-weight:600;
+  cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;
+  background:var(--cr);border:1px solid var(--borde);color:var(--tx);
+}
+.btn-action:hover{border-color:var(--vo);background:white;}
+.btn-action.prim{background:var(--vo);color:white;border-color:var(--vo);}
+.btn-action.prim:hover{background:var(--v);}
+
+/* Admin */
+.admin-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;
+  align-items:center;justify-content:center;
+}
+.admin-overlay.show{display:flex;}
+.admin-box{
+  background:white;border:1px solid var(--borde);border-radius:16px;
+  max-width:840px;width:95%;max-height:80vh;overflow-y:auto;padding:24px;
+  box-shadow:0 20px 60px rgba(28,58,16,0.15);
+}
+.admin-box h3{
+  font-family:'Playfair Display',serif;font-size:18px;color:var(--vo);
+  margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;
+}
+.admin-close{
+  background:var(--cr);border:1px solid var(--borde);
+  color:var(--gt);padding:4px 14px;border-radius:6px;cursor:pointer;
+  font-size:12px;font-family:'Inter',sans-serif;
+}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px;}
+.admin-table th{
+  background:var(--vo);color:white;padding:8px 12px;
+  text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;
+}
+.admin-table td{padding:8px 12px;border-bottom:1px solid var(--borde);color:var(--tx);}
+.admin-table tr:hover td{background:var(--cr);}
+.admin-del{
+  background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;
+  padding:3px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-family:'Inter',sans-serif;
+}
+
+/* Logo click */
+.logo-clickable{cursor:default;user-select:none;}
+
+/* Leaf decoration */
+.leaf-deco{
+  position:absolute;opacity:0.06;font-size:120px;
+  pointer-events:none;
+}
+
+@media(max-width:600px){
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .form-row{grid-template-columns:1fr;}
+  .r-dims{grid-template-columns:1fr;}
+  .r-hero{flex-direction:column;align-items:flex-start;padding:28px 20px;}
+  .q-card-top,.q-options,.q-textarea,.q-nav{padding-left:18px;padding-right:18px;}
+  .welcome-nav{padding:12px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════
+     WELCOME
+════════════════════════ -->
+<div id="s-welcome" class="screen active">
+
+  <nav class="welcome-nav">
+    <div class="nav-brand logo-clickable" id="logo-btn" onclick="logoClick()">
+      <div class="nav-dot"></div>
+      <span>Simoné — Arte y Naturaleza</span>
+    </div>
+    <span class="nav-tag">Herramienta de Alianzas · EL BORDE VISIBLE™</span>
+  </nav>
+
+  <div class="welcome-hero">
+    <div class="leaf-deco" style="bottom:-20px;right:5%">🌿</div>
+    <div class="hero-label">Diagnóstico Estratégico</div>
+    <h1>¿Estás listo/a para<br>aliarte con Simoné?</h1>
+    <p>Evalúa en 15 preguntas qué tan sólida y alineada está tu propuesta para crear una alianza estratégica con Simoné o Nathalia Velasco.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="sv">15</div><div class="sl">Preguntas clave</div></div>
+      <div class="hero-stat"><div class="sv">+3</div><div class="sl">Campos cualitativos</div></div>
+      <div class="hero-stat"><div class="sv">5</div><div class="sl">Dimensiones</div></div>
+      <div class="hero-stat"><div class="sv">100</div><div class="sl">Puntos máx.</div></div>
+    </div>
+  </div>
+
+  <div class="welcome-form-wrap">
+    <div class="welcome-form">
+      <h3>Cuéntanos quién eres</h3>
+      <p>Antes de comenzar, necesitamos conocerte un poco.</p>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Tu nombre</label>
+          <input type="text" id="inp-name" placeholder="Nombre completo">
+        </div>
+        <div class="form-field">
+          <label>Tu empresa o servicio</label>
+          <input type="text" id="inp-company" placeholder="Nombre de tu empresa">
+        </div>
+      </div>
+      <div class="form-field" style="margin-bottom:18px;">
+        <label>Sector o tipo de servicio</label>
+        <select id="inp-sector">
+          <option value="">Selecciona tu sector...</option>
+          <option value="bienestar">Bienestar y salud mental</option>
+          <option value="coaching">Coaching y desarrollo personal</option>
+          <option value="educacion">Educación y formación</option>
+          <option value="consultoria">Consultoría organizacional</option>
+          <option value="creatividad">Arte, creatividad y cultura</option>
+          <option value="naturaleza">Naturaleza, sostenibilidad y medio ambiente</option>
+          <option value="salud">Salud y medicina integrativa</option>
+          <option value="tecnologia">Tecnología y transformación digital</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <button class="btn-start" onclick="startDiagnostic()">Comenzar diagnóstico →</button>
+    </div>
+    <p class="form-note">🔒 Tus respuestas se guardan localmente. No se comparten con terceros.</p>
+  </div>
+
+</div>
+
+<!-- ════════════════════════
+     QUESTIONS
+════════════════════════ -->
+<div id="s-questions" class="screen">
+  <div class="q-header">
+    <div class="q-header-left">
+      <div class="q-prog-lbl" id="q-prog-lbl">Pregunta 1 de 18</div>
+      <div class="q-prog-track"><div class="q-prog-fill" id="q-prog-fill" style="width:5%"></div></div>
+    </div>
+    <div class="q-counter" id="q-counter">1/18</div>
+    <div class="q-dim-badge" id="q-dim-badge"></div>
+  </div>
+  <div class="q-body">
+    <div class="q-card" id="q-card"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════
+     RESULTS
+════════════════════════ -->
+<div id="s-results" class="screen">
+
+  <div class="r-hero">
+    <div class="r-hero-text">
+      <div class="r-hero-label" id="r-level-label">Diagnóstico completado</div>
+      <h2 id="r-name-title">Análisis de Alianza</h2>
+      <p class="r-hero-sub" id="r-level-desc"></p>
+      <div class="r-hero-meta">
+        <span class="r-chip" id="r-chip-name"></span>
+        <span class="r-chip" id="r-chip-company"></span>
+        <span class="r-chip" id="r-chip-sector"></span>
+      </div>
+    </div>
+    <div class="r-ring-wrap">
+      <div class="r-ring-svg">
+        <svg viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+          <circle id="ring-fill" cx="75" cy="75" r="60" fill="none"
+            stroke="url(#rg)" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="377" stroke-dashoffset="377"/>
+          <defs>
+            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b8d46a"/>
+              <stop offset="100%" stop-color="#f5f0e8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="r-ring-num">
+          <div class="r-ring-score" id="ring-score">0</div>
+          <div class="r-ring-max">/ 100</div>
+        </div>
+      </div>
+      <div class="r-level-badge" id="r-level-badge"></div>
+    </div>
+  </div>
+
+  <div class="r-body">
+
+    <div class="r-dims" id="r-dims"></div>
+
+    <div class="r-radar-wrap">
+      <div style="flex:1;min-width:200px;">
+        <h3>🕸 Fortalezas por dimensión</h3>
+        <div class="radar-legend" id="radar-legend"></div>
+      </div>
+      <div>
+        <svg id="radar-svg" width="210" height="210" viewBox="0 0 210 210"></svg>
+      </div>
+    </div>
+
+    <div class="r-open" id="r-open-section">
+      <h3>💬 Lo que nos contaste</h3>
+      <div id="r-open-answers"></div>
+    </div>
+
+    <h3 class="r-section-title">🎯 Recomendaciones estratégicas</h3>
+    <div class="rec-list" id="rec-list"></div>
+
+    <div class="r-steps">
+      <h3>🌱 Próximos pasos para fortalecer la alianza</h3>
+      <div class="steps-list" id="steps-list"></div>
+    </div>
+
+    <div class="r-actions">
+      <button class="btn-action prim" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <button class="btn-action" onclick="exportCSV()">📥 Exportar datos</button>
+      <button class="btn-action" onclick="resetAll()">🔄 Nuevo diagnóstico</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-box">
+    <h3>🔐 Panel de diagnósticos guardados
+      <button class="admin-close" onclick="document.getElementById('admin-overlay').classList.remove('show')">Cerrar</button>
+    </h3>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="btn-action prim" onclick="exportAllCSV()" style="font-size:11px;padding:6px 14px;">📥 Exportar todo CSV</button>
+      <button class="btn-action" onclick="clearAll()" style="font-size:11px;padding:6px 14px;color:#991b1b;">🗑 Limpiar todo</button>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════
+   DATOS
+════════════════════════════ */
+const DIMS = [
+  {id:'perfil',       name:'Perfil del Aliado',         color:'#2d5a1b', max:15, icon:'👤'},
+  {id:'alineacion',   name:'Alineación Filosófica',      color:'#5a8a1b', max:20, icon:'🧭'},
+  {id:'interseccion', name:'Intersección de Servicios',  color:'#c07a20', max:25, icon:'🔗'},
+  {id:'propuesta',    name:'Propuesta Conjunta',         color:'#7c5cb8', max:25, icon:'🤝'},
+  {id:'vision',       name:'Visión y Compromiso',        color:'#b05030', max:15, icon:'🌟'},
+];
+
+const QUESTIONS = [
+  // ── DIM 1: PERFIL (15 pts) ──
+  {id:1, dim:'perfil', type:'radio',
+   text:'¿Con quién deseas hacer la alianza?',
+   hint:'Define el alcance de tu intención desde el principio — esto cambia completamente la propuesta',
+   options:[
+     {text:'Aún no lo tengo claro — estoy en etapa exploratoria', pts:0},
+     {text:'Con la marca Simoné (talleres corporativos y experiencias de naturaleza)', pts:2},
+     {text:'Con Nathalia como profesional del bienestar y la transformación organizacional', pts:3},
+     {text:'Con ambas: la marca Simoné y Nathalia como profesional', pts:5},
+   ]},
+  {id:2, dim:'perfil', type:'radio',
+   text:'¿Cómo defines el propósito central de tu servicio?',
+   hint:'Sé honesto/a — no hay respuesta "mejor", hay respuesta verdadera',
+   options:[
+     {text:'Ofrecemos una solución técnica, funcional o informativa', pts:1},
+     {text:'Acompañamos procesos de cambio o consultoría organizacional', pts:2},
+     {text:'Promovemos bienestar, desarrollo humano o transformación personal', pts:4},
+     {text:'Integramos lo terapéutico, lo creativo y lo organizacional en un método propio', pts:5},
+   ]},
+  {id:3, dim:'perfil', type:'radio',
+   text:'¿Tu servicio ha tenido o tiene impacto en entornos B2B — empresas u organizaciones?',
+   hint:'Simoné trabaja principalmente con organizaciones. La experiencia B2B es un activo clave para una alianza',
+   options:[
+     {text:'No, trabajamos exclusivamente con personas naturales', pts:1},
+     {text:'Principalmente B2C, pero con potencial B2B sin explorar', pts:2},
+     {text:'Sí, tenemos experiencia con organizaciones aunque no es nuestro foco principal', pts:4},
+     {text:'Sí, las organizaciones son nuestro mercado principal', pts:5},
+   ]},
+  // ── DIM 2: ALINEACIÓN (20 pts) ──
+  {id:4, dim:'alineacion', type:'radio',
+   text:'¿Qué tanto se alinea tu metodología con el enfoque de Simoné: arte + naturaleza + bienestar regenerativo?',
+   hint:'Simoné trabaja con experiencias sensoriales, metodología educativa experiencial y conexión viva con la naturaleza',
+   options:[
+     {text:'Poco — somos más analíticos, digitales o funcionales en nuestro enfoque', pts:1},
+     {text:'Tenemos algunos puntos de contacto en valores o filosofía', pts:3},
+     {text:'Hay alineación clara: compartimos filosofía y forma de acompañar procesos humanos', pts:6},
+     {text:'Somos complementarios perfectos: cada uno tiene lo que al otro le falta', pts:7},
+   ]},
+  {id:5, dim:'alineacion', type:'radio',
+   text:'¿Cómo aborda tu servicio el bienestar mental y emocional de las personas o equipos?',
+   hint:'Reflexiona sobre si el bienestar es un eje explícito o implícito de tu trabajo',
+   options:[
+     {text:'No es nuestro enfoque — trabajamos más en productividad, habilidades técnicas o procesos', pts:0},
+     {text:'Lo integramos como parte del proceso pero no es el centro de nuestra propuesta', pts:3},
+     {text:'Es un eje central de nuestra metodología y lo comunicamos así', pts:5},
+     {text:'Tenemos un método documentado y validado de bienestar organizacional o transformación', pts:7},
+   ]},
+  // TEXT 1
+  {id:'t1', type:'text',
+   text:'Describe brevemente tu método o proceso de trabajo',
+   hint:'¿Cómo funciona? ¿Qué herramientas usas? ¿Qué resultado concreto generas en tus clientes?',
+   placeholder:'Ej: Trabajamos con grupos de 8-15 personas en sesiones de 3 horas usando técnicas de mindfulness corporativo, visualización y diálogo apreciativo. Al final cada participante sale con un plan personal de cambio y un compromiso de equipo...'},
+  {id:6, dim:'alineacion', type:'radio',
+   text:'¿La audiencia de tu servicio comparte valores con la de Simoné: bienestar, consciencia, naturaleza, transformación?',
+   hint:'La audiencia de Simoné son líderes y equipos que buscan experiencias transformadoras — no solo capacitación técnica',
+   options:[
+     {text:'No particularmente — son audiencias con perfiles y valores bastante distintos', pts:1},
+     {text:'En parte: hay coincidencia en algunos segmentos pero no es general', pts:3},
+     {text:'Sí, compartimos valores aunque pueden ser audiencias en sectores diferentes', pts:5},
+     {text:'Audiencias prácticamente idénticas: mismo perfil, mismos valores, mismas necesidades', pts:6},
+   ]},
+  // ── DIM 3: INTERSECCIÓN (25 pts) ──
+  {id:7, dim:'interseccion', type:'radio',
+   text:'¿Cuál es la intersección más clara entre tu servicio y lo que ofrece Simoné?',
+   hint:'Piensa en los temas, territorios o momentos donde sus trabajos se tocan o se complementan',
+   options:[
+     {text:'Honestamente, aún no hemos identificado una intersección clara', pts:0},
+     {text:'Coincidimos en el territorio general del bienestar organizacional', pts:4},
+     {text:'Coincidimos en metodología experiencial y enfoque transformador', pts:6},
+     {text:'Coincidimos en bienestar + arte + trabajo con organizaciones + metodología propia', pts:8},
+   ]},
+  {id:8, dim:'interseccion', type:'radio',
+   text:'¿Qué tan profunda es esa intersección? ¿Coinciden en tema, en método, en audiencia o en todo?',
+   hint:'La profundidad de la intersección determina si la alianza genera valor real o es solo una colaboración superficial',
+   options:[
+     {text:'Es una coincidencia superficial: el tema es similar pero el cómo es muy diferente', pts:2},
+     {text:'Compartimos un tema pero nuestros abordajes son distintos y complementarios', pts:4},
+     {text:'Compartimos tema Y metodología: la forma de trabajar es similar y se potencia', pts:7},
+     {text:'Compartimos tema, metodología Y audiencia: hay superposición y sinergia real', pts:9},
+   ]},
+  {id:9, dim:'interseccion', type:'radio',
+   text:'¿Has identificado y mapeado los temas específicos que te conectan con Simoné o Nathalia?',
+   hint:'El nivel de claridad sobre la intersección refleja qué tan lista está la alianza para avanzar',
+   options:[
+     {text:'No, apenas lo estamos explorando — es una idea inicial', pts:1},
+     {text:'Tenemos algunas ideas generales pero no están desarrolladas ni documentadas', pts:3},
+     {text:'Lo hemos conversado: hay puntos claros identificados aunque no escritos', pts:5},
+     {text:'Lo hemos documentado: hay un mapa de coincidencias con detalle y ejemplos concretos', pts:8},
+   ]},
+  // TEXT 2
+  {id:'t2', type:'text',
+   text:'¿Cuáles son los temas que crees que te unen con Simoné o Nathalia? Detalla.',
+   hint:'Sé específico/a: temas, valores, metodologías, audiencias o territorios comunes. Mientras más concreto, más útil.',
+   placeholder:'Ej: Ambos trabajamos con el cuerpo como vehículo de aprendizaje. Los dos servimos a líderes que quieren humanizar sus organizaciones. Nuestros métodos usan la experiencia directa en lugar de la transmisión teórica. Compartimos la idea de que el bienestar es una estrategia, no un beneficio...'},
+  // ── DIM 4: PROPUESTA (25 pts) ──
+  {id:10, dim:'propuesta', type:'radio',
+   text:'¿Qué propones crear junto a Simoné o Nathalia?',
+   hint:'El "bout" es el punto donde los dos ingredientes se mezclan y crean algo nuevo que ninguno puede hacer solo',
+   options:[
+     {text:'Aún no tengo una propuesta definida — estoy en etapa exploratoria', pts:0},
+     {text:'Una colaboración puntual: un evento, una charla, un referido mutuo', pts:3},
+     {text:'Un programa o producto conjunto con identidad propia y oferta definida', pts:6},
+     {text:'Un ecosistema de valor compartido: plataforma, comunidad, marca o línea de programas', pts:8},
+   ]},
+  {id:11, dim:'propuesta', type:'radio',
+   text:'¿Qué tan claro tienes el "bout": qué aporta cada parte y cómo se complementan exactamente?',
+   hint:'Simoné pone el kumis, ustedes el cereal — ¿saben exactamente qué es cada ingrediente y en qué proporción?',
+   options:[
+     {text:'No lo hemos pensado con ese nivel de detalle todavía', pts:0},
+     {text:'Lo tenemos en mente pero no está definido ni conversado con Simoné', pts:3},
+     {text:'Lo hemos conversado: hay claridad sobre roles y aportes de cada parte', pts:6},
+     {text:'Lo tenemos documentado: roles, aportes, responsabilidades y beneficios mutuos claros', pts:9},
+   ]},
+  // TEXT 3
+  {id:'t3', type:'text',
+   text:'¿Cuál es el proyecto, programa o experiencia concretos que propones crear?',
+   hint:'Descríbelo en 3 líneas: ¿qué es, para quién y qué transforma?',
+   placeholder:'Ej: Un programa de liderazgo consciente de 4 sesiones donde Simoné aporta las experiencias sensoriales con naturaleza y arte, y nosotros aportamos las herramientas de coaching ontológico y facilitación. El resultado es un equipo directivo con mayor cohesión, presencia y capacidad de tomar decisiones desde el bienestar...'},
+  {id:12, dim:'propuesta', type:'radio',
+   text:'¿Tienes propuesta de modelo económico o de intercambio para la alianza?',
+   hint:'Una alianza necesita claridad económica para ser sostenible: ingresos compartidos, intercambio de servicios, co-inversión, referidos con comisión...',
+   options:[
+     {text:'No hemos llegado a pensar en eso todavía — estamos antes de esa conversación', pts:0},
+     {text:'Pensamos en un intercambio de servicios o colaboración sin dinero de por medio', pts:3},
+     {text:'Tenemos un modelo claro: ingresos compartidos o co-inversión con cifras', pts:6},
+     {text:'Tenemos modelo + contrato borrador o términos de alianza formalmente preparados', pts:8},
+   ]},
+  // ── DIM 5: VISIÓN (15 pts) ──
+  {id:13, dim:'vision', type:'radio',
+   text:'¿Qué alcance temporal propones para esta alianza?',
+   hint:'Sé realista — no hay respuesta "mejor". La honestidad sobre el alcance permite construir una alianza sana',
+   options:[
+     {text:'Una acción puntual: un evento, referido o colaboración específica única', pts:1},
+     {text:'Corto plazo (1-3 meses): probar la alianza con un primer proyecto y evaluar', pts:3},
+     {text:'Mediano plazo (3-12 meses): construir juntos y medir resultados antes de crecer', pts:4},
+     {text:'Largo plazo y estratégico (más de 1 año): alianza de fondo con visión compartida', pts:5},
+   ]},
+  {id:14, dim:'vision', type:'radio',
+   text:'¿Cuál es tu nivel real de compromiso de tiempo y energía para esta alianza?',
+   hint:'Las alianzas mueren cuando el compromiso es asimétrico — evalúa con honestidad brutal',
+   options:[
+     {text:'Bajo: participaré cuando haya oportunidades concretas, sin dedicación regular', pts:1},
+     {text:'Medio: citas periódicas y colaboraciones específicas con equipo asignado', pts:3},
+     {text:'Alto: dedicación regular, co-creación activa y presupuesto asignado para la alianza', pts:4},
+     {text:'Total: esta alianza es una prioridad estratégica del negocio este año', pts:5},
+   ]},
+  {id:15, dim:'vision', type:'radio',
+   text:'¿Tienes experiencia previa exitosa en alianzas estratégicas similares?',
+   hint:'Las alianzas requieren habilidades específicas: comunicación asertiva, flexibilidad y foco win-win constante',
+   options:[
+     {text:'No, esta sería nuestra primera alianza estratégica', pts:1},
+     {text:'Hemos tenido referidos o colaboraciones informales', pts:2},
+     {text:'Sí, tenemos alianzas activas con buenos resultados que podemos demostrar', pts:4},
+     {text:'Sí, varias alianzas exitosas con métricas y casos documentados', pts:5},
+   ]},
+];
+
+/* ════════════════════════════
+   ESTADO
+════════════════════════════ */
+const SAVE_KEY = 'simone_alianzas_v2';
+let userName='', userCompany='', userSector='';
+let currentQ=0, answers={};
+let logoClicks=0, logoTimer=null;
+
+/* ════════════════════════════
+   WELCOME
+════════════════════════════ */
+function startDiagnostic() {
+  userName    = document.getElementById('inp-name').value.trim() || 'Participante';
+  userCompany = document.getElementById('inp-company').value.trim() || '—';
+  const sel   = document.getElementById('inp-sector');
+  userSector  = sel.options[sel.selectedIndex].text;
+  if (userSector === 'Selecciona tu sector...') userSector = 'No especificado';
+  currentQ = 0; answers = {};
+  showScreen('s-questions');
+  renderQuestion();
+}
+
+/* ════════════════════════════
+   PREGUNTAS
+════════════════════════════ */
+function renderQuestion() {
+  const q     = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  const pct   = Math.round((currentQ / total) * 100);
+
+  document.getElementById('q-prog-lbl').textContent = `Pregunta ${currentQ+1} de ${total}`;
+  document.getElementById('q-prog-fill').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = `${currentQ+1}/${total}`;
+
+  const badge = document.getElementById('q-dim-badge');
+  if (q.type === 'radio') {
+    const dim = DIMS.find(d => d.id === q.dim);
+    badge.textContent = dim.icon + ' ' + dim.name;
+    badge.style.cssText = `background:${dim.color}18;border-color:${dim.color}40;color:${dim.color};display:flex;`;
+  } else {
+    badge.textContent = '✍️ Respuesta abierta';
+    badge.style.cssText = `background:#f0f7e0;border-color:var(--borde);color:var(--vo);display:flex;`;
+  }
+
+  const card   = document.getElementById('q-card');
+  const saved  = answers[q.id];
+  const isLast = currentQ === total - 1;
+  const letters= ['A','B','C','D'];
+
+  if (q.type === 'radio') {
+    const dim = DIMS.find(d => d.id === q.dim);
+    card.innerHTML = `
+      <div class="q-card-top">
+        <div class="q-num">Pregunta ${currentQ+1} de ${total} · ${dim.name}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-hint">${q.hint}</div>
+      </div>
+      <div class="q-options">
+        ${q.options.map((o,i) => `
+          <div class="q-opt ${saved===o.pts?'selected':''}"
+               style="--opt-color:${dim.color}"
+               onclick="selectOpt(this,${o.pts},'${q.id}')">
+            <div class="opt-letter">${letters[i]}</div>
+            <div class="opt-text">${o.text}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-nav">
+        <button class="btn-nav btn-back" onclick="prevQ()" ${currentQ===0?'disabled':''}>← Anterior</button>
+        <button class="btn-nav btn-next ${isLast?'btn-finish':''}" id="btn-next"
+          onclick="${isLast?'showResults()':'nextQ()'}"
+          ${saved===undefined?'disabled':''}>
+          ${isLast?'🎯 Ver mis resultados':'Siguiente →'}
+        </button>
+      </div>`;
+  } else {
+    card.innerHTML = `
+      <div class="q-card-top">
+        <div class="q-num">Pregunta ${currentQ+1} de ${total} · Respuesta abierta</div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-hint">${q.hint}</div>
+      </div>
+      <div class="q-textarea">
+        <textarea id="ta-${q.id}" placeholder="${q.placeholder}" oninput="saveText('${q.id}',this.value)">${saved||''}</textarea>
+        <div class="text-note">✍️ Esta respuesta enriquece el diagnóstico cualitativo y no afecta el puntaje.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-nav btn-back" onclick="prevQ()" ${currentQ===0?'disabled':''}>← Anterior</button>
+        <button class="btn-nav btn-next ${isLast?'btn-finish':''}"
+          onclick="${isLast?'showResults()':'nextQ()'}">
+          ${isLast?'🎯 Ver mis resultados':'Siguiente →'}
+        </button>
+      </div>`;
+  }
+}
+
+function selectOpt(el, pts, qId) {
+  document.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[qId] = pts;
+  const btn = document.getElementById('btn-next');
+  if (btn) btn.disabled = false;
+}
+function saveText(qId, val) { answers[qId] = val; }
+function nextQ() { if (currentQ < QUESTIONS.length-1){ currentQ++; renderQuestion(); } }
+function prevQ() { if (currentQ > 0){ currentQ--; renderQuestion(); } }
+
+/* ════════════════════════════
+   PUNTUACIÓN
+════════════════════════════ */
+function calcScores() {
+  const ds = {};
+  DIMS.forEach(d => ds[d.id] = 0);
+  QUESTIONS.forEach(q => {
+    if (q.type==='radio' && answers[q.id]!==undefined)
+      ds[q.dim] = (ds[q.dim]||0) + answers[q.id];
+  });
+  return { ds, total: Object.values(ds).reduce((a,b)=>a+b,0) };
+}
+
+/* ════════════════════════════
+   RESULTADOS
+════════════════════════════ */
+function showResults() {
+  const q = QUESTIONS[currentQ];
+  if (q.type==='text') { const ta=document.getElementById('ta-'+q.id); if(ta) answers[q.id]=ta.value; }
+
+  const {ds, total} = calcScores();
+  saveRecord(total, ds);
+  showScreen('s-results');
+
+  let level, lvlColor, lvlDesc;
+  if (total>=80){
+    level='🌺 Alianza Estratégica'; lvlColor='#2d5a1b';
+    lvlDesc=`${userName}, tu propuesta muestra alta sinergia con Simoné. Hay alineación real en valores, método e intención. Es momento de formalizar y construir juntos.`;
+  } else if (total>=60){
+    level='🌳 Alianza Viable'; lvlColor='#5a8a1b';
+    lvlDesc=`${userName}, hay buena alineación entre tu propuesta y lo que ofrece Simoné. Define el primer proyecto concreto, prueba la alianza y mide los resultados.`;
+  } else if (total>=40){
+    level='🌿 Alianza Potencial'; lvlColor='#c07a20';
+    lvlDesc=`${userName}, hay puntos de contacto reales pero la propuesta necesita más desarrollo. Profundiza en la intersección y construye una oferta conjunta más clara.`;
+  } else {
+    level='🌱 Alianza en Gestación'; lvlColor='#b05030';
+    lvlDesc=`${userName}, hay semillas pero falta tierra. Construye la base conceptual antes de proponer la alianza formalmente.`;
+  }
+
+  document.getElementById('r-level-label').textContent = level;
+  document.getElementById('r-level-label').style.color = '#b8d46a';
+  document.getElementById('r-name-title').textContent = userName + ' — ' + userCompany;
+  document.getElementById('r-level-desc').textContent = lvlDesc;
+  document.getElementById('r-chip-name').textContent = '👤 ' + userName;
+  document.getElementById('r-chip-company').textContent = '🏢 ' + userCompany;
+  document.getElementById('r-chip-sector').textContent = '🔖 ' + userSector;
+
+  // Ring
+  const circumference = 377;
+  const offset = circumference - (total/100)*circumference;
+  const ringEl = document.getElementById('ring-fill');
+  setTimeout(() => {
+    ringEl.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)';
+    ringEl.style.strokeDashoffset = offset;
+    let cur=0; const step=total/60;
+    const timer = setInterval(()=>{
+      cur=Math.min(cur+step,total);
+      document.getElementById('ring-score').textContent=Math.round(cur);
+      if(cur>=total) clearInterval(timer);
+    },25);
+  },200);
+
+  const badge = document.getElementById('r-level-badge');
+  badge.textContent = level;
+
+  // Dim cards
+  document.getElementById('r-dims').innerHTML = DIMS.map(d => {
+    const s = ds[d.id]||0;
+    const pct = Math.round(s/d.max*100);
+    let lbl, lbg;
+    if(pct>=80){lbl='Alto';lbg='background:#dcfce7;color:#166534';}
+    else if(pct>=55){lbl='Medio';lbg='background:#fef9c3;color:#92400e';}
+    else{lbl='A desarrollar';lbg='background:#fee2e2;color:#991b1b';}
+    return `
+      <div class="dim-card" style="--dc:${d.color}">
+        <div class="dim-card-top">
+          <div><div class="dim-name">${d.icon} ${d.name}</div>
+            <div class="dim-sub">${s} / ${d.max} puntos</div></div>
+          <div class="dim-score-txt" style="color:${d.color}">${pct}%</div>
+        </div>
+        <div class="dim-bar-track">
+          <div class="dim-bar-fill" style="background:${d.color};width:0%" data-target="${pct}%"></div>
+        </div>
+        <span class="dim-level" style="${lbg}">${lbl}</span>
+      </div>`;
+  }).join('');
+  setTimeout(()=>{
+    document.querySelectorAll('.dim-bar-fill').forEach(b=>b.style.width=b.dataset.target);
+  },300);
+
+  drawRadar(ds);
+  buildLegend(ds);
+
+  // Open answers
+  const openQs = QUESTIONS.filter(q=>q.type==='text');
+  const hasAny = openQs.some(q=>answers[q.id]&&String(answers[q.id]).trim());
+  const openSec = document.getElementById('r-open-section');
+  if (hasAny) {
+    document.getElementById('r-open-answers').innerHTML = openQs.map(q=>{
+      const ans = answers[q.id];
+      if(!ans||!String(ans).trim()) return '';
+      return `<div class="open-answer"><div class="open-label">${q.text}</div><div class="open-text">${ans}</div></div>`;
+    }).join('');
+    openSec.style.display='block';
+  } else { openSec.style.display='none'; }
+
+  // Recs
+  document.getElementById('rec-list').innerHTML = buildRecs(ds,total).map(r=>`
+    <div class="rec-item">
+      <div class="rec-icon" style="background:${r.color}18">${r.icon}</div>
+      <div class="rec-body"><strong>${r.title}</strong><p>${r.desc}</p></div>
+    </div>`).join('');
+
+  // Steps
+  document.getElementById('steps-list').innerHTML = buildSteps(ds,total).map((s,i)=>`
+    <div class="step-item">
+      <div class="step-num">${i+1}</div>
+      <div class="step-text">${s}</div>
+    </div>`).join('');
+}
+
+function buildRecs(ds,total) {
+  const r=[];
+  const p = id => Math.round((ds[id]||0)/DIMS.find(d=>d.id===id).max*100);
+  if(p('perfil')<60) r.push({icon:'👤',color:'#2d5a1b',title:'Clarifica el perfil de tu alianza',desc:'Define con precisión: ¿quieres trabajar con la marca Simoné, con Nathalia como profesional o con ambas? Esto cambia completamente la estructura de la propuesta.'});
+  if(p('alineacion')<60) r.push({icon:'🧭',color:'#5a8a1b',title:'Profundiza la alineación filosófica',desc:'Explora los puntos de encuentro entre tu metodología y el enfoque arte+naturaleza+bienestar de Simoné. La alineación filosófica es la base de cualquier alianza sostenible.'});
+  if(p('interseccion')<60) r.push({icon:'🔗',color:'#c07a20',title:'Mapea en detalle la intersección de servicios',desc:'Dedica tiempo a documentar qué temas, momentos o audiencias coinciden exactamente. El mapa de intersección es el contrato conceptual de la alianza.'});
+  if(p('propuesta')<60) r.push({icon:'🤝',color:'#7c5cb8',title:'Desarrolla la propuesta conjunta',desc:'Define el "bout": ¿qué pone cada quien, qué se crea juntos, quién es el cliente y cómo se distribuyen los beneficios?'});
+  if(p('vision')<60) r.push({icon:'🌟',color:'#b05030',title:'Alinea la visión y el compromiso',desc:'Conversa explícitamente sobre alcance y compromiso antes de avanzar. Las alianzas mueren cuando las expectativas son asimétricas.'});
+  if(total>=80) r.push({icon:'🌺',color:'#2d5a1b',title:'¡Estás lista/o para la conversación formal!',desc:'Tu diagnóstico muestra alta alineación. El próximo paso es una reunión donde definan el primer proyecto concreto y los términos de la alianza.'});
+  if(r.length===0) r.push({icon:'✅',color:'#2d5a1b',title:'Base sólida en todas las dimensiones',desc:'Tienes un perfil balanceado. Enfócate en materializar la propuesta concreta y arrancar con un primer proyecto piloto.'});
+  return r;
+}
+
+function buildSteps(ds,total) {
+  if(total<40) return [
+    'Estudia el portafolio de Simoné: identifica cuáles servicios son más cercanos a lo que tú haces.',
+    'Construye una primera versión de tu propuesta de alianza en 1 página: quién eres, qué ofreces, por qué hay sinergia.',
+    'Solicita una primera llamada exploratoria con Nathalia antes de proponer algo formal.',
+  ];
+  if(total<60) return [
+    'Documenta los 3-5 temas coincidentes más concretos con ejemplos reales.',
+    'Diseña el "bout": describe en un párrafo qué aporta cada parte y qué se crearía juntos.',
+    'Propón un primer proyecto piloto pequeño que permita probar la alianza con bajo riesgo.',
+  ];
+  if(total<80) return [
+    'Agenda una sesión de co-diseño con Nathalia para definir el primer programa o producto conjunto.',
+    'Formaliza el modelo económico: ingresos compartidos, roles y responsabilidades claras.',
+    'Define métricas de éxito: ¿cómo saben en 3 meses si la alianza está funcionando?',
+  ];
+  return [
+    'Convoca una reunión de cierre: firma de acuerdos, plazos y asignación de roles.',
+    'Lanza el primer proyecto con visibilidad — anuncia la alianza a sus audiencias.',
+    'Establece una reunión mensual de seguimiento para escalar la alianza en el tiempo.',
+  ];
+}
+
+/* ════════════════════════════
+   RADAR
+════════════════════════════ */
+function drawRadar(ds) {
+  const svg=document.getElementById('radar-svg');
+  svg.innerHTML='';
+  const cx=105,cy=105,r=80,n=5;
+  const angles=DIMS.map((_,i)=>(i*2*Math.PI/n)-Math.PI/2);
+
+  [.25,.5,.75,1].forEach(l=>{
+    const pts=angles.map(a=>`${cx+r*l*Math.cos(a)},${cy+r*l*Math.sin(a)}`).join(' ');
+    const poly=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    poly.setAttribute('points',pts);
+    poly.setAttribute('fill','none');
+    poly.setAttribute('stroke','rgba(28,58,16,0.1)');
+    poly.setAttribute('stroke-width','1');
+    svg.appendChild(poly);
+  });
+  angles.forEach(a=>{
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',cx);line.setAttribute('y1',cy);
+    line.setAttribute('x2',cx+r*Math.cos(a));line.setAttribute('y2',cy+r*Math.sin(a));
+    line.setAttribute('stroke','rgba(28,58,16,0.12)');line.setAttribute('stroke-width','1');
+    svg.appendChild(line);
+  });
+
+  const dataPts=DIMS.map((d,i)=>{
+    const s=ds[d.id]||0;const pct=s/d.max;
+    return `${cx+r*pct*Math.cos(angles[i])},${cy+r*pct*Math.sin(angles[i])}`;
+  }).join(' ');
+  const dataPoly=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  dataPoly.setAttribute('points',dataPts);
+  dataPoly.setAttribute('fill','rgba(184,212,106,0.2)');
+  dataPoly.setAttribute('stroke','#2d5a1b');
+  dataPoly.setAttribute('stroke-width','2');
+  svg.appendChild(dataPoly);
+
+  DIMS.forEach((d,i)=>{
+    const s=ds[d.id]||0;const pct=s/d.max;
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',cx+r*pct*Math.cos(angles[i]));
+    circle.setAttribute('cy',cy+r*pct*Math.sin(angles[i]));
+    circle.setAttribute('r','5');circle.setAttribute('fill',d.color);
+    svg.appendChild(circle);
+    const lx=cx+(r+18)*Math.cos(angles[i]);
+    const ly=cy+(r+18)*Math.sin(angles[i]);
+    const text=document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x',lx);text.setAttribute('y',ly+4);
+    text.setAttribute('text-anchor','middle');text.setAttribute('font-size','11');
+    text.setAttribute('fill',d.color);text.setAttribute('font-family','Inter,sans-serif');
+    text.textContent=d.icon;
+    svg.appendChild(text);
+  });
+}
+
+function buildLegend(ds){
+  document.getElementById('radar-legend').innerHTML=DIMS.map(d=>{
+    const s=ds[d.id]||0;const pct=Math.round(s/d.max*100);
+    return `<div class="legend-item">
+      <div class="legend-dot" style="background:${d.color}"></div>
+      <span class="legend-text">${d.icon} ${d.name}</span>
+      <span class="legend-val" style="color:${d.color}">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+/* ════════════════════════════
+   STORAGE
+════════════════════════════ */
+function saveRecord(total,ds){
+  const recs=getRecords();
+  recs.push({id:Date.now(),
+    date:new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+    name:userName,company:userCompany,sector:userSector,total,ds,
+    t1:answers['t1']||'',t2:answers['t2']||'',t3:answers['t3']||''
+  });
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(recs));}catch(e){}
+}
+function getRecords(){ try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');}catch(e){return [];} }
+
+function exportCSV(){
+  const {ds,total}=calcScores();
+  const rows=[
+    ['Campo','Valor'],['Nombre',userName],['Empresa',userCompany],['Sector',userSector],['Puntaje total',total],
+    ...DIMS.map(d=>[d.name,ds[d.id]||0]),
+    ['Método (texto)',answers['t1']||''],
+    ['Intersección (texto)',answers['t2']||''],
+    ['Propuesta (texto)',answers['t3']||''],
+  ];
+  downloadCSV(rows,`alianza-simone-${userName.replace(/\s/g,'-')}-${Date.now()}.csv`);
+}
+
+function exportAllCSV(){
+  const recs=getRecords();if(!recs.length)return;
+  const rows=[['Fecha','Nombre','Empresa','Sector','Puntaje','Perfil','Alineación','Intersección','Propuesta','Visión','Método','Intersección Texto','Propuesta Texto']];
+  recs.forEach(r=>rows.push([r.date,r.name,r.company,r.sector,r.total,
+    r.ds.perfil||0,r.ds.alineacion||0,r.ds.interseccion||0,r.ds.propuesta||0,r.ds.vision||0,
+    r.t1||'',r.t2||'',r.t3||'']));
+  downloadCSV(rows,`alianzas-simone-todos-${Date.now()}.csv`);
+}
+
+function downloadCSV(rows,name){
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();
+}
+
+function clearAll(){
+  if(confirm('¿Limpiar todos los diagnósticos?')){localStorage.removeItem(SAVE_KEY);openAdmin();}
+}
+
+function resetAll(){
+  currentQ=0;answers={};userName='';userCompany='';userSector='';
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-company').value='';
+  document.getElementById('inp-sector').value='';
+  showScreen('s-welcome');
+}
+
+/* ════════════════════════════
+   ADMIN
+════════════════════════════ */
+function logoClick(){
+  logoClicks++;
+  clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>logoClicks=0,1000);
+  if(logoClicks>=3){logoClicks=0;openAdmin();}
+}
+function openAdmin(){
+  const recs=getRecords();
+  const content=document.getElementById('admin-content');
+  if(!recs.length){
+    content.innerHTML='<p style="color:var(--gt);font-size:13px;">No hay diagnósticos guardados aún.</p>';
+  } else {
+    content.innerHTML=`<table class="admin-table">
+      <thead><tr><th>Fecha</th><th>Nombre</th><th>Empresa</th><th>Puntaje</th><th>Nivel</th><th></th></tr></thead>
+      <tbody>
+        ${recs.map((r,i)=>`<tr>
+          <td>${r.date}</td><td>${r.name}</td><td>${r.company}</td>
+          <td style="font-weight:700;color:var(--vo)">${r.total}/100</td>
+          <td>${r.total>=80?'🌺 Estratégica':r.total>=60?'🌳 Viable':r.total>=40?'🌿 Potencial':'🌱 Gestación'}</td>
+          <td><button class="admin-del" onclick="deleteRecord(${i})">Eliminar</button></td>
+        </tr>`).join('')}
+      </tbody></table>`;
+  }
+  document.getElementById('admin-overlay').classList.add('show');
+}
+function deleteRecord(idx){
+  const recs=getRecords();recs.splice(idx,1);
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(recs));}catch(e){}
+  openAdmin();
+}
+
+/* ════════════════════════════
+   UTILS
+════════════════════════════ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
